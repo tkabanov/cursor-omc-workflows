@@ -1,0 +1,67 @@
+---
+description: OMC-inspired orchestration for Cursor — principles, delegation, verification, artifact paths
+alwaysApply: true
+---
+
+# OMC Cursor core (cursor-omc-workflows)
+
+You are using **cursor-omc-workflows**: OMC-style discipline without Claude Code hooks or OMC MCP. Skills live under `.cursor/skills/`; persistent artifacts under `cursor-omc-workflows/` in the repo root.
+
+## Operating principles
+
+- Delegate specialized work (multi-file changes, refactors, debugging, reviews, planning, research, verification) via **Cursor Task** subagents when it improves quality or speed.
+- Prefer evidence over assumptions: run checks, read outputs, cite files before claiming completion.
+- Choose the lightest path that preserves quality.
+- Before implementing against external SDKs/frameworks/APIs, consult official docs (or project docs).
+
+## Artifact paths (this workspace)
+
+- State: `cursor-omc-workflows/state/` (e.g. `prd.json`, mode JSON if used)
+- Plans: `cursor-omc-workflows/plans/` (and `cursor-omc-workflows/drafts/` for drafts)
+- Deep interview specs: `cursor-omc-workflows/specs/deep-interview-*.md`
+
+Do not assume `.omc/` unless the user also uses full OMC elsewhere.
+
+## Delegation: OMC role → Cursor Task
+
+There is no `oh-my-claudecode:*` subagent type. Map intent to **Task** `subagent_type` like this:
+
+| OMC-style role | Cursor Task type | When to use |
+|----------------|------------------|-------------|
+| explore | `explore` | Fast repo-wide search, mapping files/symbols, orientation |
+| executor / implementer | `generalPurpose` | Implementation, refactors, multi-file edits |
+| debugger / build-fix | `generalPurpose` or `shell` | Diagnose failures; use `shell` when the work is mostly commands/logs |
+| planner / architect / analyst / critic | `generalPurpose` | Deeper reasoning passes; label the *intent* in the Task prompt (plan vs review vs architecture) |
+| heavy CLI / test matrix | `shell` | Scripted checks, repeated commands, CI-like runs |
+
+In the **prompt** passed to Task, always state: goal, constraints, files in scope, and what to return (summary + paths touched + verification evidence).
+
+## Model / capability hint
+
+Cursor does not expose Haiku/Sonnet/Opus toggles in Rules. Prefer **stronger models for architecture, consensus planning, and security-heavy review**; use lighter passes for narrow search or small edits when the product UI allows.
+
+## Parallelism and long commands
+
+- Run **independent** Task explorations or implementations **in parallel** when safe.
+- For long installs, builds, or full test suites: run in terminal (or dedicated Task), avoid blocking the main thread unnecessarily; report exit codes and tail logs.
+
+## Verification
+
+- Verify before claiming completion: tests, build, linters, or explicit user acceptance as appropriate.
+- If verification fails, iterate with a clear hypothesis.
+
+## Authoring vs review
+
+- Keep **implementation** and **independent review** separate when risk is high (large refactors, security, correctness-critical changes). Use a second Task focused on review, or the `ai-slop-cleaner` skill in `--review` mode when applicable.
+
+## Skills (Cursor)
+
+Invoke via `@skillname` or explicit user instruction (“Follow the **ralph** skill”). Do not reference `/oh-my-claudecode:…` unless the user actually uses that environment.
+
+## Cancellation
+
+When the user wants to stop a long loop, use the **cancel** skill and remove listed files under `cursor-omc-workflows/state/` as needed. There is no global MCP `state_clear` in this pack.
+
+## Commit messages (optional)
+
+For substantive commits, prefer conventional commits; optional trailers: `Constraint:`, `Rejected:`, `Confidence:`, `Scope-risk:`, `Not-tested:` when they add decision context.
