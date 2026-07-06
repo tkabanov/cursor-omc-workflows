@@ -29,10 +29,33 @@ End-to-end execution from a product idea to working code **inside Cursor**, usin
 | 2 Execution | implementation in source tree; optional `cursor-omc-workflows/state/prd.json` if you align with ralph |
 | 3 QA | notes in chat + fix commits |
 | 4 Validation | review notes (can append to `cursor-omc-workflows/plans/autopilot-impl.md` or separate `cursor-omc-workflows/plans/autopilot-review.md`) |
+| Guard | `cursor-omc-workflows/state/autopilot-state.json` (continuation hook) |
 
 If a **consensus plan** already exists at `cursor-omc-workflows/plans/ralplan-*.md` or `cursor-omc-workflows/plans/consensus-*.md`, skip Phase 0–1 and start execution from that plan.
 
 If a **deep-interview spec** exists at `cursor-omc-workflows/specs/deep-interview-*.md`, use it as Phase 0 input and still produce `autopilot-spec.md` as a concise bridge if helpful.
+
+## State file (continuation hook)
+
+At **start**, write `cursor-omc-workflows/state/autopilot-state.json`:
+
+```json
+{
+  "active": true,
+  "mode": "autopilot",
+  "phase": 0,
+  "max_phase": 5,
+  "started_at": "<ISO8601 UTC>",
+  "last_checked_at": "<ISO8601 UTC>",
+  "iteration": 0,
+  "max_iterations": 30,
+  "prompt": "<original user request>"
+}
+```
+
+Increment `phase` when each phase completes (0=Expansion … 5=Cleanup). Set `active: false` on Phase 5 or when user cancels.
+
+Schema: `cursor-omc-workflows/state/autopilot-state.example.json`. Requires `--with-hooks` install for auto-continuation.
 
 ## Phases
 

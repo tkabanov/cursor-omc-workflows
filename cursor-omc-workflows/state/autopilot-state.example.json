@@ -1,0 +1,11 @@
+{
+  "active": true,
+  "mode": "autopilot",
+  "phase": 0,
+  "max_phase": 5,
+  "started_at": "2026-06-18T10:00:00+00:00",
+  "last_checked_at": "2026-06-18T10:00:00+00:00",
+  "iteration": 0,
+  "max_iterations": 30,
+  "prompt": "autopilot: build user settings page"
+}

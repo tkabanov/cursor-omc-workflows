@@ -1,0 +1,25 @@
+{
+  "title": "Example PRD",
+  "stories": [
+    {
+      "id": "AUTH-1",
+      "title": "Extract password validation helper",
+      "acceptanceCriteria": [
+        "validatePassword() exists in src/auth/validate.ts",
+        "Unit tests cover empty, short, and valid passwords",
+        "npm test -- auth passes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "AUTH-2",
+      "title": "Wire helper into login form",
+      "acceptanceCriteria": [
+        "Login form uses validatePassword before submit",
+        "Invalid password shows inline error",
+        "Existing login e2e test passes"
+      ],
+      "passes": false
+    }
+  ]
+}

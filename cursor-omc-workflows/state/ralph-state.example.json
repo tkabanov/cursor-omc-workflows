@@ -1,0 +1,9 @@
+{
+  "active": true,
+  "mode": "ralph",
+  "started_at": "2026-06-18T10:00:00+00:00",
+  "last_checked_at": "2026-06-18T10:00:00+00:00",
+  "iteration": 0,
+  "max_iterations": 50,
+  "prompt": "ralph: refactor auth module"
+}

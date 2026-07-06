@@ -20,6 +20,28 @@ Parallel execution for **independent** work items. This is a **protocol**, not a
 - Full phased autopilot → use **`autopilot`**
 - Single sequential task → one Task or inline work
 
+## State file (continuation hook)
+
+At **start**, write `cursor-omc-workflows/state/ultrawork-state.json`:
+
+```json
+{
+  "active": true,
+  "mode": "ultrawork",
+  "complete": false,
+  "pending_tasks": ["task-a", "task-b"],
+  "started_at": "<ISO8601 UTC>",
+  "last_checked_at": "<ISO8601 UTC>",
+  "iteration": 0,
+  "max_iterations": 20,
+  "prompt": "<original user request>"
+}
+```
+
+Update `pending_tasks` as work completes. Set `complete: true` when all parallel items are done.
+
+Schema: `cursor-omc-workflows/state/ultrawork-state.example.json`. Requires `--with-hooks` install for auto-continuation.
+
 ## Policy
 
 1. Ground intent (implement vs investigate vs research) before coding.

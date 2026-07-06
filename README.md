@@ -7,6 +7,8 @@ This repository packages a reusable, project-scoped Cursor setup that you can co
 - `rules/` for always-on Cursor Rules
 - `skills/` for on-demand Cursor Skills
 - `cursor-omc-workflows/` for workflow artifact folders used by the included skills
+- `b2c-core/` for Bubble.io metadata → IR extraction
+- `cursor-impl-cycle/` for hook-driven module map → decompose → implement cycle
 - `examples/hooks/` for optional hook experiments
 
 ## Quick Start
@@ -31,6 +33,8 @@ Install with optional hook examples:
 - `cursor-omc-workflows/plans/`
 - `cursor-omc-workflows/specs/`
 - `cursor-omc-workflows/drafts/`
+- `b2c-core/` (optional Bubble IR extractor)
+- `cursor-impl-cycle/` (optional implementation cycle pack)
 
 ## Repository Layout
 
@@ -43,7 +47,20 @@ Install with optional hook examples:
 │   ├── plans/
 │   ├── specs/
 │   └── drafts/
+├── b2c-core/
+│   ├── src/
+│   └── dist/
+├── cursor-impl-cycle/
+│   ├── config/
+│   ├── hooks/
+│   ├── prompts/
+│   ├── schemas/
+│   ├── scripts/
+│   └── state/
 ├── examples/hooks/
+│   ├── hooks.json.example
+│   ├── before-submit-stub.sh
+│   └── persistent-mode.py
 ├── install-project.sh
 └── scripts/build-archive.sh
 ```
@@ -70,7 +87,7 @@ This writes `dist/cursor-omc-workflows-installable.zip`.
 
 ## Attribution
 
-Inspired by `oh-my-claudecode` and adapted for Cursor workflows.
+Inspired by [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) and adapted for Cursor workflows.
 
 ## License
 

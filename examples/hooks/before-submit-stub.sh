@@ -2,6 +2,8 @@
 # Optional stub for Cursor hooks (beforeSubmitPrompt).
 # Copy next to your project's .cursor/hooks.json (see INSTALL.md).
 #
+# Pair with persistent-mode.py on the stop event for ralph/autopilot/ultrawork continuation.
+#
 # Contract: read JSON from stdin; write JSON to stdout.
 # This stub passes input through unchanged (no-op). Extend to:
 # - inject follow-up_message / additional_context (see Cursor hooks docs)

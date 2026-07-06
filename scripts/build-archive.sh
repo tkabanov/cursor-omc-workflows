@@ -29,6 +29,8 @@ cp -R "$ROOT/rules" "$STAGE_DIR/$STAGE_PACK/"
 cp -R "$ROOT/skills" "$STAGE_DIR/$STAGE_PACK/"
 cp -R "$ROOT/examples" "$STAGE_DIR/$STAGE_PACK/"
 cp -R "$ROOT/cursor-omc-workflows" "$STAGE_DIR/$STAGE_PACK/"
+cp -R "$ROOT/b2c-core" "$STAGE_DIR/$STAGE_PACK/"
+cp -R "$ROOT/cursor-impl-cycle" "$STAGE_DIR/$STAGE_PACK/"
 
 (
   cd "$STAGE_DIR"

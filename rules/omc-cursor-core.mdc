@@ -5,7 +5,7 @@ alwaysApply: true
 
 # OMC Cursor core (cursor-omc-workflows)
 
-You are using **cursor-omc-workflows**: OMC-style discipline without Claude Code hooks or OMC MCP. Skills live under `.cursor/skills/`; persistent artifacts under `cursor-omc-workflows/` in the repo root.
+You are using **cursor-omc-workflows**: OMC-style discipline adapted for Cursor. Skills live under `.cursor/skills/`; persistent artifacts under `cursor-omc-workflows/` in the repo root. Optional hooks (`--with-hooks` install) can auto-continue ralph/autopilot/ultrawork via `persistent-mode.py` on the `stop` event.
 
 ## Operating principles
 

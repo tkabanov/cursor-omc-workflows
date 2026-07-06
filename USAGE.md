@@ -51,8 +51,10 @@ These paths are referenced directly by the included rules and skills.
 
 1. Start with `@ralph`
 2. Track criteria in `cursor-omc-workflows/state/prd.json`
-3. Verify each story before marking it complete
-4. Optionally run `@ai-slop-cleaner` on touched files
+3. Write `cursor-omc-workflows/state/ralph-state.json` with `"active": true` (see `ralph-state.example.json`)
+4. Verify each story before marking it complete
+5. Optionally run `@ai-slop-cleaner` on touched files
+6. With `--with-hooks`, the stop hook auto-continues until all stories pass or you run `@cancel`
 
 ### Quick Planning Only
 
@@ -61,7 +63,20 @@ These paths are referenced directly by the included rules and skills.
 
 ## Optional Hooks
 
-Examples live in `examples/hooks/`. They are not required for normal usage.
+Examples live in `examples/hooks/`. Install with `--with-hooks`:
+
+```bash
+./install-project.sh /path/to/project --with-hooks
+```
+
+| Hook | Event | Role |
+|------|-------|------|
+| `before-submit-stub.sh` | `beforeSubmitPrompt` | No-op placeholder; extend for request shaping |
+| `persistent-mode.py` | `stop` | Auto-continues ralph/autopilot/ultrawork while `*-state.json` is active |
+
+State schemas: `cursor-omc-workflows/state/*.example.json` and `state/README.md`.
+
+Hooks are optional. Without them, workflow persistence relies on agent discipline in chat.
 
 ## Cleanup
 

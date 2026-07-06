@@ -25,8 +25,30 @@ Persistence loop: break work into **user stories** in `prd.json`, implement with
 |------|---------|
 | `cursor-omc-workflows/state/prd.json` | Stories, criteria, `passes` flags |
 | `cursor-omc-workflows/state/progress.txt` | Short log of iterations and learnings |
+| `cursor-omc-workflows/state/ralph-state.json` | Continuation hook guard (`active`, `iteration`, timestamps) |
 
 If you need multiple concurrent Ralph tracks, use suffixed files (e.g. `prd.topic.json`) and note the active path in chat.
+
+## State file (continuation hook)
+
+On **first iteration**, write `cursor-omc-workflows/state/ralph-state.json`:
+
+```json
+{
+  "active": true,
+  "mode": "ralph",
+  "started_at": "<ISO8601 UTC>",
+  "last_checked_at": "<ISO8601 UTC>",
+  "iteration": 0,
+  "max_iterations": 50,
+  "prompt": "<original user request>"
+}
+```
+
+Update `last_checked_at` each iteration. When all stories have `passes: true`, set `active: false` (the stop hook also deactivates automatically).
+
+Schema reference: `cursor-omc-workflows/state/ralph-state.example.json`, `prd.example.json`.
+Requires `./install-project.sh … --with-hooks` for auto-continuation.
 
 ## PRD rules
 
@@ -64,5 +86,6 @@ If you need multiple concurrent Ralph tracks, use suffixed files (e.g. `prd.topi
 ## OMC parity notes
 
 - No `state_read` / `state_write` MCP — use the filesystem paths above.
-- No “boulder” stop hook — persistence is **your** discipline in chat.
+- With `--with-hooks`, the Cursor `stop` hook (`persistent-mode.py`) auto-continues while `ralph-state.json` is active and stories remain incomplete.
+- Without hooks, persistence is agent discipline in chat.
 - External `omc ask codex` is unavailable here; use extra `generalPurpose` review Tasks if needed.

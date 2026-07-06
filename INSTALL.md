@@ -40,8 +40,12 @@ Optional hooks:
 mkdir -p /path/to/target-project/.cursor/hooks
 cp examples/hooks/hooks.json.example /path/to/target-project/.cursor/hooks.json
 cp examples/hooks/before-submit-stub.sh /path/to/target-project/.cursor/hooks/
+cp examples/hooks/persistent-mode.py /path/to/target-project/.cursor/hooks/
 chmod +x /path/to/target-project/.cursor/hooks/before-submit-stub.sh
+chmod +x /path/to/target-project/.cursor/hooks/persistent-mode.py
 ```
+
+The continuation hook (`persistent-mode.py`) requires **python3** and auto-continues `@ralph`, `@autopilot`, and `@ultrawork` while `cursor-omc-workflows/state/*-state.json` has `"active": true`.
 
 ## Verify
 

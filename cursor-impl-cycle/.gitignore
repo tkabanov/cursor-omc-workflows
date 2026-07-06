@@ -1,0 +1,10 @@
+node_modules/
+output/
+state/briefs/*
+!state/briefs/.gitkeep
+state/cycle.json
+state/item-registry.json
+state/module-map.json
+state/last-brief.json
+state/progress.txt
+state/wave-2-manifest.json

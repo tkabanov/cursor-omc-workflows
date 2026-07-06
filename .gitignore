@@ -1,3 +1,14 @@
 .DS_Store
 dist/
 AI-GUIDELINES.md
+b2c-core/node_modules/
+cursor-impl-cycle/node_modules/
+cursor-impl-cycle/output/
+cursor-impl-cycle/state/briefs/*
+!cursor-impl-cycle/state/briefs/.gitkeep
+cursor-impl-cycle/state/cycle.json
+cursor-impl-cycle/state/item-registry.json
+cursor-impl-cycle/state/module-map.json
+cursor-impl-cycle/state/last-brief.json
+cursor-impl-cycle/state/progress.txt
+cursor-impl-cycle/state/wave-2-manifest.json

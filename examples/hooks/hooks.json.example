@@ -6,6 +6,13 @@
         "command": ".cursor/hooks/before-submit-stub.sh",
         "timeout": 5
       }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/persistent-mode.py",
+        "timeout": 10,
+        "loop_limit": 30
+      }
     ]
   }
 }

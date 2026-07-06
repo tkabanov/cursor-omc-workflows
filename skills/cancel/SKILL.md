@@ -16,15 +16,18 @@ cursor-omc-workflows stores optional JSON/text under **`cursor-omc-workflows/sta
 
 1. Confirm the user wants to stop or reset (unless they already said cancel / stop / abort).
 2. Delete or truncate these files if they exist (adjust names to what was actually created in the session):
+   - `cursor-omc-workflows/state/ralph-state.json`
+   - `cursor-omc-workflows/state/autopilot-state.json`
+   - `cursor-omc-workflows/state/ultrawork-state.json`
    - `cursor-omc-workflows/state/prd.json`
    - `cursor-omc-workflows/state/progress.txt`
    - `cursor-omc-workflows/state/ralph-session.json` (if you introduced a session tracker)
    - `cursor-omc-workflows/state/ralplan-state.json` (if used during consensus planning)
    - `cursor-omc-workflows/state/deep-interview.json` (if used for interview resume)
-   - `cursor-omc-workflows/state/autopilot-state.json` (if used)
    - Any other `cursor-omc-workflows/state/*.json` clearly tied to the active workflow
 3. Tell the user:
    - Local artifacts may remain in `cursor-omc-workflows/plans/`, `cursor-omc-workflows/specs/`, `cursor-omc-workflows/drafts/` — remove manually if they want a full reset.
+   - With hooks installed, deleting `*-state.json` stops the continuation hook from auto-submitting follow-ups.
    - **Cursor** has no global “mode” flag; stopping means you stop following the prior skill loop in chat.
 
 ## Force
@@ -33,4 +36,5 @@ If the user says `--force` or `--all`, also offer to list and optionally delete 
 
 ## Not covered
 
-- Full oh-my-claudecode swarm/team shutdown, MCP deferred tools, or Claude Code stop-hook behavior. Use main OMC in Claude Code when you need that.
+- Full oh-my-claudecode team shutdown, MCP deferred tools, or tmux worker cleanup. Use main OMC in Claude Code when you need that.
+- The local continuation hook (`persistent-mode.py`) stops when `*-state.json` is removed or `active` is false — no separate cancel signal file.
